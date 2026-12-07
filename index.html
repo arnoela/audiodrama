@@ -24,7 +24,7 @@ nav .jump button{font-size:12px;padding:3px 10px;background:transparent}
 nav .jump button:hover{background:var(--card)}
 
 .pa{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:4px;font-weight:800;font-size:10px;flex:0 0 auto;vertical-align:-2px}
-.pa.A{background:#F5C400;color:#3a2e00}.pa.Y{background:#18CBDB;color:#0b2f36}
+.pa.A{background:#F5C400;color:#3a2e00}.pa.Y{background:#18CBDB;color:#0b2f36}.pa.T{background:#e6e1f7;color:#4a3d8f}
 .pctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 2px}
 .pctl .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .pctl .seg button{border:0;background:var(--card);color:var(--ink);padding:6px 12px;cursor:pointer;font-size:13px}
@@ -344,7 +344,7 @@ function renderPlat(app){
     var PD=function(d){return d?((d>TODAY?esc(DD(d))+' <span class="tsub">(예정)</span>':esc(DD(d)))):'<span class="tsub">—</span>';};
     var sec=document.createElement('section');sec.className='cat';
     sec.innerHTML='<h3>현물'+''+' <span class="yc"><span class="yg">'+PW.length+'작품('+PR.length+'편)</span>'+(pcounts(PW)?'<span class="yg ycl">제작사별 작품 수(편수)</span><span class="ycp">'+pcounts(PW)+'</span>':'')+'</span></h3><table class="srt phyv"><tr>'+PCOL.map(function(c){return '<th data-k="'+c[0]+'">'+c[1]+(!PCCS&&(SORT.k===c[0]||(c[0]==='date'&&!PK[SORT.k]))?(SORT.dir>0?' ▲':' ▼'):'<span class="sh"> ↕︎</span>')+'</th>';}).join('')+'</tr>'+PR.map(function(x){var w=x.w;
-      return '<tr class="php'+(OFF(w)?' off':'')+'"><td class="c-p"><span class="pa '+w.p+'" title="'+esc(w.prod||'')+'">'+w.p+'</span></td><td class="c-title">'+TT(w.title,(w.remake?' <span class="tsub rmk">*리메이크</span>':'')+CCB(w)+PL(x)+(w.p==='E'&&w.prod?' <span class="tsub epr">'+esc(w.prod)+'</span>':''))+'</td><td class="c-m c-gen">'+esc(G(w))+'</td><td class="dt c-ro'+(x.r.o||x.r.c?'':' emp')+'">'+RV(x.r)+'</td><td class="dt c-date">'+PD(x.r.d)+'</td><td class="c-cast">'+CASTH(w)+'</td></tr>';}).join('')+'</table>';
+      return '<tr class="php'+(OFF(w)?' off':'')+'"><td class="c-p">'+(w.p==='E'&&/펀딩/.test(w.fmt||'')?'<span class="pa T" title="'+esc((w.prod||'')+' · 텀블벅')+'">T</span>':'<span class="pa '+w.p+'" title="'+esc(w.prod||'')+'">'+w.p+'</span>')+'</td><td class="c-title">'+TT(w.title,(w.remake?' <span class="tsub rmk">*리메이크</span>':'')+CCB(w)+PL(x)+(w.p==='E'&&w.prod?' <span class="tsub epr">'+esc(w.prod)+'</span>':''))+'</td><td class="c-m c-gen">'+esc(G(w))+'</td><td class="dt c-ro'+(x.r.o||x.r.c?'':' emp')+'">'+RV(x.r)+'</td><td class="dt c-date">'+PD(x.r.d)+'</td><td class="c-cast">'+CASTH(w)+'</td></tr>';}).join('')+'</table>';
     app.appendChild(sec);
     sec.querySelectorAll('th[data-k]').forEach(function(th){th.onclick=function(){var k=th.dataset.k;PCCS=false;if(SORT.k===k)SORT.dir=-SORT.dir;else{SORT.k=k;SORT.dir=1;}render();};});
     buildJump();return;
