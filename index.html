@@ -453,7 +453,7 @@ function renderPlat(app){
     var sec=document.createElement('section');sec.className='cat coinv';
     sec.innerHTML='<h3>코인 검색 <span class="yc"><span class="yg" id="cncnt"></span></span></h3><div class="cnbar"><input id="cnw" type="text" placeholder="작품명, 약칭" value="'+esc(CW)+'"><input id="cnq" type="text" inputmode="numeric" placeholder="코인 수" value="'+esc(CQ)+'"><span class="cnty seg"></span></div><div id="cnres"></div>';
     app.appendChild(sec);
-    var ty=sec.querySelector('.cnty');['B','N','F','O','T'].forEach(function(k){var b=document.createElement('button');b.textContent=CTN[k];b.className=CT[k]?'on':'';b.onclick=function(){if(CT[k])delete CT[k];else CT[k]=1;b.className=CT[k]?'on':'';draw();};ty.appendChild(b);});
+    var ty=sec.querySelector('.cnty'),CK=['B','N','F','O','T'],cb={},ab=document.createElement('button');var cAll=function(){return CK.every(function(k){return CT[k];});};var cSync=function(){CK.forEach(function(k){cb[k].className=CT[k]?'on':'';});ab.className=cAll()?'on':'';};ab.textContent='전체';ab.onclick=function(){var on=!cAll();CK.forEach(function(k){if(on)CT[k]=1;else delete CT[k];});cSync();draw();};ty.appendChild(ab);CK.forEach(function(k){var b=document.createElement('button');b.textContent=CTN[k];cb[k]=b;b.onclick=function(){if(CT[k])delete CT[k];else CT[k]=1;cSync();draw();};ty.appendChild(b);});cSync();
     var nq=function(x){return String(x||'').replace(/[^\p{L}\p{N}]+/gu,'').toLowerCase();};
     var draw=function(){
       var c=CQ.replace(/[^0-9~\-]/g,''),lo=null,hi=null,m=c.match(/^(\d+)(?:[~\-](\d+))?$/);if(m){lo=+m[1];hi=m[2]?+m[2]:lo;}
